@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CraftyMyia &bull; SVG Cut Files &amp; 3D Print STL Files (Cricut &bull; Silhouette &bull; Glowforge &bull; Bambu &bull; Prusa)</title>
-  <meta name="description" content="Official CraftyMyia Studio (CraftyMyia.com). Explore 33 digital maker bundles: SVG Cut Files, 3D Print STL & 3MF Models, Laser Vectors, and 300 DPI Sublimation Clipart for Cricut, Silhouette, Glowforge, Bambu & Prusa.">
+  <meta name="description" content="Official CraftyMyia Studio (CraftyMyia.com). Explore 25 live Etsy digital maker bundles (SVG Cut Files, 3D Print STL & 3MF Models, Sublimation Clipart), 4 CraftyMyia coloring & origami books, and our Free Maker Starter Pack.">
   <link rel="canonical" href="https://craftymyia.com/">
   <link rel="icon" type="image/png" href="assets/craftymyia_logo.png">
   
@@ -735,9 +735,106 @@
     }
 
     @media (max-width: 920px) {
-      .hero-inner, .info-grid, .modal-box, .footer-inner {
+      .hero-inner, .info-grid, .modal-box, .footer-inner, .kdp-grid, .lead-box {
         grid-template-columns: 1fr;
       }
+    }
+
+    /* KDP Books Showcase */
+    .kdp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .kdp-card {
+      background: var(--card-grad);
+      border: 1.5px solid var(--border-pink);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .kdp-card:hover {
+      transform: translateY(-4px);
+      border-color: #fff;
+      box-shadow: 0 18px 40px rgba(255, 30, 142, 0.35);
+    }
+    .kdp-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #fff;
+      overflow: hidden;
+      border-bottom: 2px solid var(--pink-hot);
+    }
+    .kdp-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .kdp-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+    .kdp-body h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+    }
+    .kdp-body p {
+      font-size: 13.8px;
+      color: var(--text-light);
+      flex: 1;
+    }
+
+    /* Free Maker Starter Pack Lead Capture */
+    .lead-box {
+      background: linear-gradient(135deg, rgba(255, 30, 142, 0.22) 0%, rgba(59, 26, 44, 0.95) 55%, rgba(33, 10, 23, 0.98) 100%);
+      border: 2px solid var(--pink-bright);
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 30px;
+      align-items: center;
+      box-shadow: 0 18px 46px rgba(255, 30, 142, 0.22);
+    }
+    .lead-box h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .lead-form-card {
+      background: rgba(18, 4, 11, 0.88);
+      border: 1.5px solid var(--border-pink);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .lead-input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-pink);
+      background: #14040C;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .lead-input:focus {
+      border-color: #fff;
+      box-shadow: 0 0 12px rgba(255, 30, 142, 0.45);
     }
   </style>
 </head>
@@ -763,12 +860,12 @@
       </a>
       <nav class="nav-links">
         <a href="#catalog" onclick="filterCatalog('all')">All 25 Packs</a>
-        <a href="#catalog" onclick="filterCatalog('stl')">STL Files (3)</a>
-        <a href="#catalog" onclick="filterCatalog('svg')">SVG Cut Files (13)</a>
-        <a href="#catalog" onclick="filterCatalog('png')">PNG &amp; Sublimation (9)</a>
-        <a href="#transparency">Creation Transparency</a>
-        <a href="terms.html">License &amp; Terms</a>
-        <a href="privacy.html">Privacy Policy</a>
+        <a href="#catalog" onclick="filterCatalog('stl')">STL (3)</a>
+        <a href="#catalog" onclick="filterCatalog('svg')">SVG (13)</a>
+        <a href="#catalog" onclick="filterCatalog('png')">PNG (9)</a>
+        <a href="#books">Books (4)</a>
+        <a href="#free-pack">Free Pack</a>
+        <a href="#transparency">Transparency</a>
         <a href="https://www.etsy.com/shop/CraftyMyia" target="_blank" rel="noopener" class="btn-glossy">
           <span>&#128717; Etsy Shop &rarr;</span>
         </a>
@@ -855,12 +952,160 @@
     <div class="product-grid" id="productGrid"></div>
   </section>
 
+  <!-- CRAFTYMYIA COLORING & ACTIVITY BOOKS (AMAZON KDP PRINT EDITIONS) -->
+  <section class="section-wrap" id="books">
+    <div class="section-header">
+      <div>
+        <h2>CraftyMyia <span>Coloring &amp; Origami Books</span></h2>
+        <p>Print paperback editions designed in our studio on bright white single-sided paper&mdash;with a bonus maker gift inside every back cover.</p>
+      </div>
+      <a href="#free-pack" class="btn-outline-pink" style="padding:10px 18px;font-size:13px;">
+        &#127873; Book Reader? Claim Free Bonus Pack &rarr;
+      </a>
+    </div>
+
+    <div class="kdp-grid">
+      <!-- Book 1: Happy Colors -->
+      <article class="kdp-card">
+        <div class="kdp-media">
+          <img src="assets/kdp/happy_colors_peek.jpg" alt="Happy Colors Toddler Coloring Book — Peek Inside" loading="lazy">
+          <span class="sale-pill">PRINT EDITION</span>
+          <span class="cat-pill">8.5&times;11 in &bull; 94 Pages</span>
+        </div>
+        <div class="kdp-body">
+          <div class="format-row">
+            <span class="format-tag">45 Bold Pictures</span>
+            <span class="format-tag">Bubble Letters</span>
+            <span class="format-tag">Ages 1&ndash;4</span>
+            <span class="format-tag">Single-Sided</span>
+          </div>
+          <h3>Happy Colors: Early Learning Coloring Book</h3>
+          <p>45 chunky single-color illustrations paired with wide hollow bubble letters so toddlers build color recognition and motor skills with zero bleed-through.</p>
+          <div class="card-footer">
+            <div class="price-block"><span class="price-sale">$9.99</span></div>
+            <a href="#free-pack" class="btn-card">Get Release Alert &amp; Freebies &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Book 2: Colorigami -->
+      <article class="kdp-card">
+        <div class="kdp-media">
+          <img src="assets/kdp/colorigami_color_and_fold_cute_animals_peek.jpg" alt="Colorigami: Color &amp; Fold Cute Animals — Origami Craft Book" loading="lazy">
+          <span class="sale-pill">COLOR + FOLD</span>
+          <span class="cat-pill">8.5&times;11 in &bull; 94 Pages</span>
+        </div>
+        <div class="kdp-body">
+          <div class="format-row">
+            <span class="format-tag">22 Origami Projects</span>
+            <span class="format-tag">Step-by-Step Diagrams</span>
+            <span class="format-tag">Blank Cut-Out Backs</span>
+          </div>
+          <h3>Colorigami: Color &amp; Fold Cute Animals</h3>
+          <p>Color flat first, then fold into adorable 3D paper animals! Every ear, eye, and whisker is pre-mapped to align cleanly across 22 classic origami spreads.</p>
+          <div class="card-footer">
+            <div class="price-block"><span class="price-sale">$12.99</span></div>
+            <a href="#free-pack" class="btn-card">Get Release Alert &amp; Freebies &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Book 3: Cozy Highland Cow Valentine -->
+      <article class="kdp-card">
+        <div class="kdp-media">
+          <img src="assets/kdp/cozy_highland_cow_valentine_coloring_book_peek.jpg" alt="Cozy Highland Cow Valentine Coloring Book — Peek Inside" loading="lazy">
+          <span class="sale-pill">COZY SQUARE</span>
+          <span class="cat-pill">8.5&times;8.5 in &bull; 94 Pages</span>
+        </div>
+        <div class="kdp-body">
+          <div class="format-row">
+            <span class="format-tag">45 Fluffy Cows</span>
+            <span class="format-tag">Bold &amp; Easy Lines</span>
+            <span class="format-tag">Color Swatch Page</span>
+          </div>
+          <h3>Cozy Highland Cow Valentine Coloring Book</h3>
+          <p>45 heartwarming, bold-line Highland cow scenes with floral crowns, cocoa mugs, and sweet hearts&mdash;crafted for cozy stress-free marker and pencil coloring.</p>
+          <div class="card-footer">
+            <div class="price-block"><span class="price-sale">$9.99</span></div>
+            <a href="#free-pack" class="btn-card">Get Release Alert &amp; Freebies &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Book 4: Quiet Mind -->
+      <article class="kdp-card">
+        <div class="kdp-media">
+          <img src="assets/kdp/quiet_mind_peaceful_places_mindful_botanicals_peek.jpg" alt="Quiet Mind: Peaceful Places &amp; Mindful Botanicals Coloring Book" loading="lazy">
+          <span class="sale-pill">MINDFUL RELAXATION</span>
+          <span class="cat-pill">8.5&times;11 in &bull; 94 Pages</span>
+        </div>
+        <div class="kdp-body">
+          <div class="format-row">
+            <span class="format-tag">45 Botanical Scenes</span>
+            <span class="format-tag">Anxiety Relief</span>
+            <span class="format-tag">Single-Sided White</span>
+          </div>
+          <h3>Quiet Mind: Peaceful Places &amp; Mindful Botanicals</h3>
+          <p>Unwind with 45 serene garden cottages, cozy reading nooks, and calming botanical pages engineered for evening relaxation and screen-free mindfulness.</p>
+          <div class="card-footer">
+            <div class="price-block"><span class="price-sale">$10.99</span></div>
+            <a href="#free-pack" class="btn-card">Get Release Alert &amp; Freebies &rarr;</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FREE MAKER STARTER PACK & VIP MAKERS CLUB -->
+  <section class="section-wrap" id="free-pack">
+    <div class="lead-box">
+      <div>
+        <span class="machine-compatibility" style="margin-bottom:12px;">&#127873; FREE INSTANT DOWNLOAD &bull; COMMERCIAL SAMPLE LICENSE</span>
+        <h2>Claim Your Free CraftyMyia Maker Starter Pack</h2>
+        <p style="font-size:15px;color:var(--text-light);margin-bottom:14px;">
+          Scanned a QR code inside one of our books, or visiting from Etsy? Join the free CraftyMyia Makers Club to unlock our instant-download <strong>Maker Starter Pack (.ZIP)</strong> plus early 30% off drop alerts and new KDP book releases.
+        </p>
+        <ul style="list-style:none;font-size:13.8px;color:var(--pink-blush);display:grid;gap:6px;">
+          <li>&#10003; Ready-to-cut sample SVG, 300 DPI PNG &amp; Maker Quick-Start Guide</li>
+          <li>&#10003; Early alerts for new 3D Print STL packs &amp; Amazon KDP book launches</li>
+          <li>&#10003; 100% free &bull; Instant 1-click unsubscribe anytime</li>
+        </ul>
+      </div>
+
+      <div class="lead-form-card">
+        <div id="cmLeadFormWrap">
+          <form id="cmLeadForm" onsubmit="handleCraftySubscribe(event)">
+            <label for="cmName" style="display:block;font-size:12.5px;font-weight:700;color:var(--pink-soft);margin-bottom:5px;">First Name (Optional)</label>
+            <input id="cmName" type="text" class="lead-input" placeholder="e.g. Sarah">
+            <label for="cmEmail" style="display:block;font-size:12.5px;font-weight:700;color:var(--pink-soft);margin-bottom:5px;">Email Address *</label>
+            <input id="cmEmail" type="email" required class="lead-input" placeholder="you@domain.com">
+            <input id="cmHp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">
+            <button type="submit" id="cmSubmitBtn" class="btn-glossy" style="width:100%;justify-content:center;padding:13px 20px;font-size:14px;cursor:pointer;">
+              &#127873; Unlock Free Maker Starter Pack &rarr;
+            </button>
+            <p id="cmLeadMsg" style="font-size:12.5px;color:var(--text-muted);margin-top:10px;text-align:center;">
+              Instant download unlocks right here after signup.
+            </p>
+          </form>
+        </div>
+        <div id="cmLeadSuccess" style="display:none;text-align:center;">
+          <div style="font-size:28px;margin-bottom:6px;">&#127881;</div>
+          <h3 style="font-family:'Montserrat',sans-serif;font-size:18px;color:#fff;margin-bottom:8px;">Your Starter Pack is Unlocked!</h3>
+          <p style="font-size:13px;color:var(--text-light);margin-bottom:16px;">Check your inbox to confirm VIP drop alerts, and grab your free ZIP below right now:</p>
+          <a href="assets/downloads/CraftyMyia_Free_Maker_Starter_Pack.zip" download="CraftyMyia_Free_Maker_Starter_Pack.zip" class="btn-glossy" style="width:100%;justify-content:center;padding:12px 18px;font-size:13.5px;">
+            &#128229; Download Maker Starter Pack (.ZIP) &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- DESIGN TRANSPARENCY & COMMERCIAL LICENSE -->
   <section class="section-wrap" id="transparency">
     <div class="section-header">
       <div>
         <h2>Design &amp; Creation <span>Transparency</span></h2>
-        <p>Built in full alignment with 2025/2026 Etsy Creativity Standards, Pinterest Community Guidelines, and maker quality benchmarks.</p>
+        <p>Built in full alignment with 2026/2027 Etsy Creativity Standards, Amazon KDP disclosure guidelines, and maker quality benchmarks.</p>
       </div>
     </div>
 
@@ -966,15 +1211,17 @@
         <ul>
           <li><a href="privacy.html">Privacy Policy (Pinterest &amp; YouTube API)</a></li>
           <li><a href="terms.html">Terms of Service &amp; Commercial License</a></li>
-          <li><a href="#transparency">2025/2026 Creation Transparency</a></li>
-          <li><a href="http://www.google.com/policies/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+          <li><a href="#transparency">2026/2027 Creation Transparency</a></li>
+          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Official Storefront</h4>
+        <h4>Official Storefront &amp; Studios</h4>
         <ul>
           <li><a href="https://www.etsy.com/shop/CraftyMyia" target="_blank" rel="noopener">CraftyMyia on Etsy</a></li>
-          <li><a href="https://dncintoy23-ops.github.io/creatormediastudios/" target="_blank" rel="noopener">Creator Media Studios (Sister Studio)</a></li>
+          <li><a href="#books">CraftyMyia Coloring &amp; Origami Books</a></li>
+          <li><a href="https://creatormediastudios.com" target="_blank" rel="noopener">Creator Media Studios (Sister Studio)</a></li>
+          <li><a href="https://careypmediagroup.com" target="_blank" rel="noopener">Carey P Media Group</a></li>
         </ul>
       </div>
     </div>
@@ -1060,6 +1307,32 @@
 
     function closeProductModal() {
       document.getElementById('productModal').classList.remove('open');
+    }
+
+    const CRAFTY_SIGNUP_URL = 'https://secondary-pc.taile1557e.ts.net:8443/subscribe';
+
+    async function handleCraftySubscribe(e) {
+      e.preventDefault();
+      const email = document.getElementById('cmEmail').value.trim();
+      const name = document.getElementById('cmName').value.trim();
+      const website = document.getElementById('cmHp').value;
+      const btn = document.getElementById('cmSubmitBtn');
+      const msg = document.getElementById('cmLeadMsg');
+      if (!email) return;
+
+      btn.disabled = true;
+      btn.textContent = 'Unlocking...';
+      try {
+        await fetch(CRAFTY_SIGNUP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, name, publications: ['craftymyia_makers'], website })
+        });
+      } catch (err) {}
+
+      // Always unlock the free starter pack immediately so KDP book QR readers get zero friction
+      document.getElementById('cmLeadFormWrap').style.display = 'none';
+      document.getElementById('cmLeadSuccess').style.display = 'block';
     }
 
     window.addEventListener('DOMContentLoaded', renderCatalog);
